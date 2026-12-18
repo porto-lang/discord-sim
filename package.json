@@ -1,0 +1,23 @@
+{
+  "name": "discord-sim",
+  "version": "0.1.0",
+  "description": "Discord simulado offline (REST + gateway) pra testar bots discord.js sem token e sem servidor real.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "example": "node examples/ping-bot.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["discord", "discordjs", "mock", "testing", "vibe-coding"],
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "discord.js": "^14.16.0"
+  }
+}

@@ -2,7 +2,35 @@
 
 Um Discord falso que roda 100% offline, para testar bots **discord.js** sem tocar no Discord de verdade.
 
-> Status: ideia em fase inicial. Nada disso funciona ainda.
+> Status: v0.1, etapas 1 e 2 prontas (gateway + REST de mensagens). Em desenvolvimento.
+
+## Como usar
+
+```bash
+npm install
+npm test            # testa o simulador contra o discord.js de verdade
+npm run example     # bot de exemplo conversando com o simulador
+```
+
+```js
+import { Client, GatewayIntentBits } from 'discord.js';
+import { createSim } from 'discord-sim';
+
+const sim = await createSim({ privilegedIntents: ['MessageContent'] });
+
+const client = new Client({
+  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent],
+  ...sim.clientOptions(), // aponta a API do discord.js pro simulador
+});
+
+await client.login('qualquer-token');
+await sim.waitForBot();
+
+const reply = await sim.sayAndWait('general', '!ping'); // um usuario de teste manda mensagem
+console.log(reply.content);
+```
+
+`privilegedIntents` comeca vazio, como num app novo do Discord real: se o bot pedir `MessageContent`, `GuildMembers` ou `GuildPresences` sem habilitar, o login falha com "Used disallowed intents".
 
 ## Por quê
 
@@ -22,8 +50,8 @@ Assim o bot (e a IA que o escreveu) vê o erro na hora, sem token e sem servidor
 
 ## Roadmap
 
-- [ ] Servidor fake: gateway + REST básico
-- [ ] Servidores, canais, membros e cargos simulados
+- [x] Servidor fake: gateway + REST básico
+- [x] Servidores, canais, membros e cargos simulados
 - [ ] Slash commands e interações (botões, modais, menus)
 - [ ] Validação de permissões, intents e limites
 - [ ] Modo para testes automatizados (Jest/Vitest)
